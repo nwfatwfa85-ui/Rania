@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مطبخ رانيا للحلو والحار</title>
+<meta name="claude:search" content="صفحة طلب لمطبخ رانيا: حلويات ومأكولات حارة. يتصفح الزبون القائمة، يضيف ما يريد إلى السلة، ثم يرسل الطلب كاملاً عبر واتساب. تشبه منيو مطعم مع سلة طلبات.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#faf5f6;--card:#fff;--ink:#2a1717;--mute:#6f5a5a;--line:#eadcdf;--pink:#c92a6a;--chili:#d93f14;--gold:#f2b632;--wa:#16a34a;--wa-ink:#fff;--dk:#3a1d1d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1012;--card:#2a1a1d;--ink:#f7ecee;--mute:#c2a9ad;--line:#43292e;--pink:#e0508a;--chili:#ee5b2d;--wa:#22c55e;--wa-ink:#06260f;--dk:#120a0b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1012;--card:#2a1a1d;--ink:#f7ecee;--mute:#c2a9ad;--line:#43292e;--pink:#e0508a;--chili:#ee5b2d;--wa:#22c55e;--wa-ink:#06260f;--dk:#120a0b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7;font-size:17px}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{background:var(--dk);color:#fff;text-align:center;padding:26px 18px 18px}
+.top h1{margin:0;font-size:clamp(30px,8vw,46px);font-weight:800;line-height:1.2}
+.top p{margin:6px 0 0;opacity:.85}
+.split{display:grid;grid-template-columns:1fr 1fr}
+.half{padding:26px 14px;text-align:center;color:#fff;font-weight:800;font-size:clamp(34px,10vw,60px);line-height:1.1}
+.half small{display:block;font-size:15px;font-weight:500;margin-top:6px;opacity:.95}
+.half.s{background:var(--pink)}.half.h{background:var(--chili)}
+.cta{padding:18px;text-align:center;background:var(--dk)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:12px 20px;font:700 16px/1.2 inherit;font-family:inherit;text-decoration:none;border:0;cursor:pointer;background:var(--wa);color:var(--wa-ink)}
+.btn.sm{padding:10px 14px;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.add{background:var(--dk);color:#fff;border:2px solid var(--gold)}
+section{padding:30px 0}
+h2{font-size:26px;margin:0 0 6px;font-weight:800}
+.sub{color:var(--mute);margin:0 0 16px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tab{font:700 17px inherit;font-family:inherit;padding:10px 22px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{color:#fff;border-color:transparent}
+.tab[data-t="sweet"][aria-selected="true"]{background:var(--pink)}
+.tab[data-t="hot"][aria-selected="true"]{background:var(--chili)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pic{height:84px;display:grid;place-items:center;font-size:46px;background:var(--line)}
+.body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h3{margin:0;font-size:20px}
+.meta{color:var(--mute);font-size:15px;flex:1}
+.qty{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:15px}.qty select{flex:1;font:inherit;padding:8px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:s}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;counter-increment:s}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#2a1717;font-weight:800;margin-bottom:6px}
+.steps b{display:block;font-size:18px}.steps span{color:var(--mute);font-size:15px}
+.contact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.contact p{margin:0 0 6px}
+footer{padding:22px 0 90px;text-align:center;color:var(--mute);font-size:14px}
+.fab,.cartbtn{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;border-radius:999px;padding:13px 18px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.fab{inset-inline-start:16px}
+.cartbtn{inset-inline-end:16px;background:var(--dk);color:#fff;border:2px solid var(--gold)}
+.panel{position:fixed;inset-inline:0;bottom:0;z-index:30;background:var(--card);color:var(--ink);border-top:3px solid var(--gold);border-radius:16px 16px 0 0;padding:16px 18px calc(16px + env(safe-area-inset-bottom,0px));max-height:70vh;overflow:auto;box-shadow:0 -8px 24px rgba(0,0,0,.3)}
+.panel[hidden]{display:none}
+.ph{display:flex;justify-content:space-between;align-items:center;font-size:19px}
+#cl{list-style:none;margin:10px 0;padding:0}
+#cl li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.x{background:none;border:0;color:var(--mute);font-size:18px;cursor:pointer}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+<div class="top"><h1>مطبخ رانيا</h1><p>أكل بيت، بنكهتين: حلو وحار</p></div>
+<div class="split"><div class="half s">حلو<small>حلويات طازجة</small></div><div class="half h">حار<small>أكلات بنكهة قوية</small></div></div>
+<div class="cta"><a class="btn" id="heroWa" href="#">اطلب على واتساب</a></div>
+</header>
+
+<main>
+<section><div class="wrap">
+<h2>القائمة</h2>
+<p class="sub">اختر القسم، أضف ما يعجبك إلى السلة، ثم أرسل الطلب على واتساب.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="grid" id="list"></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>كيف تطلب</h2>
+<ol class="steps">
+<li><b>اختر أطباقك</b><span>أضفها إلى السلة من القائمة.</span></li>
+<li><b>أرسل الطلب</b><span>يصلنا طلبك كاملاً على واتساب.</span></li>
+<li><b>نؤكد معك</b><span>السعر ووقت التحضير والاستلام أو التوصيل.</span></li>
+</ol>
+</div></section>
+
+<section><div class="wrap">
+<h2>تواصل معنا</h2>
+<div class="contact">
+<p>واتساب والاتصال: <b dir="ltr">+218 91 602 9031</b></p>
+<p>العنوان وأوقات العمل: نرسلها لك على واتساب.</p>
+<p><a class="btn sm" id="contactWa" href="#">راسلنا على واتساب</a></p>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">الأسعار تُرسل على واتساب حسب الطلب.<br>© مطبخ رانيا للحلو والحار</div></footer>
+
+<button class="btn cartbtn" id="cartBtn" aria-label="السلة">🛒 السلة (<span id="cc">0</span>)</button>
+<div id="panel" class="panel" hidden role="dialog" aria-label="السلة"><div class="ph"><b>سلة الطلب</b><button class="x" id="closeP" aria-label="إغلاق">✕</button></div><ul id="cl"></ul><div class="row"><a class="btn" id="send" href="#">أرسل الطلب على واتساب</a><button class="btn ghost" id="clr">تفريغ السلة</button></div></div>
+<a class="btn fab" id="fab" href="#" aria-label="تواصل عبر واتساب">واتساب</a>
+
+<script>
+var NUM="218916029031";
+function wa(t){return "https://wa.me/"+NUM+"?text="+encodeURIComponent(t)}
+var $=function(i){return document.getElementById(i)};
+var M={
+sweet:[["🍯","بلح الشام","حلوى مقلية بالقطر."],["🍮","المقروض","حلوى تقليدية محشوة بالتمر."],["🍰","بسبوسة","سميد بالقطر وجوز الهند."],["🥮","كنافة","بالجبن أو القشطة."],["🥜","بقلاوة","طبقات رقيقة بالمكسرات."],["🍯","قطايف","محشوة بالمكسرات أو القشطة."],["🍮","أم علي","حلوى ساخنة بالحليب والمكسرات."],["🍩","لقيمات","مقرمشة مع العسل أو الشوكولاتة."],["🍪","غريبة","كعك طري يذوب في الفم."],["🍰","تشيز كيك","كريمي بصلصة الفواكه."],["🍫","كيك شوكولاتة","غني وطري."],["🍮","مهلبية","حليب بماء الزهر."],["🥣","عصيدة","عصيدة تقليدية بالعسل."]],
+hot:[["🍕","بيتزا","بأحجام ونكهات حسب الطلب."],["🥘","أطباق كبدة","كبدة مطبوخة بالتوابل."],["🥖","باقيت","ساندويتش باقيت بحشوات متنوعة."],["🍲","مقلوبة","أرز مع خضار ولحم أو دجاج."],["🍛","أرز كبسة","أرز بالتوابل مع لحم أو دجاج."],["🌯","شاورما","دجاج أو لحم بصلصة حارة."],["🍔","برجر","بصوص الفلفل الحار."],["🍗","أجنحة حارة","مقرمشة بصلصة الشطة."],["🍝","مبكبكة","مكرونة بالصلصة الحارة."],["🥣","شربة","شربة ليبية ساخنة."],["🍲","كسكسي","كسكسي بالخضار واللحم."],["🍲","بازين","وجبة ليبية تقليدية."],["🥟","سمبوسة","محشوة ومقرمشة."],["🍢","مشاوي","كفتة ولحم مشوي."]]};
+var QO={sweet:["1","2","3","4","6","12","نصف كيلو","1 كيلو"],hot:["1","2","3","4","5","6","8","10"]};
+function qv(i){var s=$('q'+i);return s?s.value:'1'}
+function fq(v){return /^\d+$/.test(v)?' × '+v:' ('+v+')'}
+var IO={"بيتزا":["صغيرة","وسط","كبيرة","عائلية"]};
+function sz(i){var s=$('s'+i);return s?' - '+s.value:''}
+var cur="sweet",cart=[];
+try{cart=JSON.parse(localStorage.getItem('rkCart')||'[]')}catch(e){}
+function save(){try{localStorage.setItem('rkCart',JSON.stringify(cart))}catch(e){}}
+var hi="السلام عليكم، أريد الطلب من مطبخ رانيا";
+["heroWa","contactWa","fab"].forEach(function(i){$(i).href=wa(hi)});
+function render(){
+$('tabs').innerHTML=[["sweet","🍰 الحلو"],["hot","🌶️ الحار"]].map(function(t){return '<button class="tab" role="tab" data-t="'+t[0]+'" aria-selected="'+(t[0]===cur)+'">'+t[1]+'</button>'}).join('');
+$('list').innerHTML=M[cur].map(function(p,i){return '<div class="card"><div class="pic" aria-hidden="true">'+p[0]+'</div><div class="body"><h3>'+p[1]+'</h3><div class="meta">'+p[2]+'</div>'+(IO[p[1]]?'<label class="qty">الحجم <select id="s'+i+'">'+IO[p[1]].map(function(o){return '<option>'+o+'</option>'}).join('')+'</select></label>':'')+'<label class="qty">الكمية <select id="q'+i+'">'+QO[cur].map(function(o){return '<option>'+o+'</option>'}).join('')+'</select></label><button class="btn sm add" data-a="'+i+'">🛒 أضف للسلة</button><a class="btn sm ghost" data-o="'+i+'" href="'+wa('أريد طلب '+p[1])+'">اطلب الآن</a></div></div>'}).join('');
+}
+function paint(){
+$('cc').textContent=cart.length;
+$('cl').innerHTML=cart.length?cart.map(function(c,i){return '<li><span>'+c+'</span><button class="x" data-r="'+i+'" aria-label="حذف">✕</button></li>'}).join(''):'<li>السلة فارغة. أضف أطباقاً من القائمة.</li>';
+$('send').style.display=$('clr').style.display=cart.length?'':'none';
+$('send').href=wa('السلام عليكم، أريد طلب التالي من مطبخ رانيا:\n'+cart.map(function(c,i){return (i+1)+') '+c}).join('\n'));
+}
+document.addEventListener('click',function(e){
+var t=e.target,a=t.closest&&t.closest('[data-a]'),r=t.closest&&t.closest('[data-r]'),g=t.closest&&t.closest('[data-t]');
+var o=t.closest&&t.closest('[data-o]');
+if(o){var j=+o.getAttribute('data-o');o.href=wa('أريد طلب '+M[cur][j][1]+sz(j)+fq(qv(j)));return}
+if(a){var ix=+a.getAttribute('data-a');cart.push(M[cur][ix][1]+sz(ix)+fq(qv(ix)));save();paint();a.textContent='تمت الإضافة ✓';setTimeout(function(){a.textContent='🛒 أضف للسلة'},1200)}
+else if(r){cart.splice(+r.getAttribute('data-r'),1);save();paint()}
+else if(g){cur=g.getAttribute('data-t');render()}
+});
+$('cartBtn').onclick=function(){$('panel').hidden=!$('panel').hidden};
+$('closeP').onclick=function(){$('panel').hidden=true};
+$('clr').onclick=function(){cart=[];save();paint()};
+render();paint();
+</script>
+</body>
+</html>
